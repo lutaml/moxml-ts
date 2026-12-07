@@ -7,12 +7,12 @@ import { expect, it } from "vitest";
 
 it("keeps Node builtins out of the public source module graph", () => {
   const root = fileURLToPath(new URL("../src/", import.meta.url));
-  const pending = [resolve(root, "index.ts")];
+  const filesToVisit = [resolve(root, "index.ts")];
   const visited = new Set<string>();
   const forbidden: string[] = [];
 
-  while (pending.length) {
-    const file = pending.pop()!;
+  while (filesToVisit.length) {
+    const file = filesToVisit.pop()!;
     if (visited.has(file)) continue;
     visited.add(file);
     const source = ts.createSourceFile(
@@ -38,7 +38,7 @@ it("keeps Node builtins out of the public source module graph", () => {
         } else if (name.startsWith(".")) {
           const target = resolve(dirname(file), name.replace(/\.js$/, ".ts"));
           if (target.startsWith(root.endsWith(sep) ? root : root + sep)) {
-            pending.push(target);
+            filesToVisit.push(target);
           }
         }
       }
@@ -49,4 +49,3 @@ it("keeps Node builtins out of the public source module graph", () => {
 
   expect(forbidden).toEqual([]);
 });
-
