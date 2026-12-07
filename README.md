@@ -16,16 +16,6 @@ The normative contract is the moxml processing model: [`docs/_references/process
 
 Non-goals (v1): DOM / xmldom alternate backends (later, only behind the same cross-backend conformance gates), HTML parsing.
 
-## Initialization
-
-The wasm engine starts on first use, or explicitly with `initEngine()` / `initModel()`:
-
-- **Node and Bun**: automatic. The bytes are read through `process.getBuiltinModule("fs/promises")`, so no `node:*` import appears in the module graph.
-- **Browsers**: automatic. The bundler resolves the `.wasm` URL from `import.meta.url`.
-- **Edge runtimes (workerd and similar)**: pass the compiled `WebAssembly.Module` to `initEngine(module)` / `initModel(module)` (module-based init, see #41).
-
-The module graph reachable from the main entry contains no `node:*` imports, so bundling for the browser or an edge runtime never pulls in a Node builtin. `test/module-graph.test.ts` guards this.
-
 ## Roadmap
 
 See [docs/architecture.md](docs/architecture.md) for the layered architecture and phased plan (shared across moxml, moxml-rs, moxml-ts).
