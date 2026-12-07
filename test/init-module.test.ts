@@ -24,6 +24,6 @@ it("initializes the model with the caller's compiled wasm module", async () => {
   const module = await WebAssembly.compile(bytes);
   await initModel(module);
 
-  expect(valid_lexical("boolean", "true")).toBe(true);
-  expect(valid_lexical("boolean", "invalid")).toBe(false);
+  expect(valid_lexical("xs:boolean", "true")).toBe(true);
+  expect(valid_lexical("xs:boolean", "invalid")).toBe(false);
 });
