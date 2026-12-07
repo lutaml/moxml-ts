@@ -14,6 +14,7 @@ import {
   type InitInput as ModelInitInput,
   type InitOutput as ModelInitOutput,
 } from "../vendor/moxml-wasm/moxml.js";
+import { readWasmBytes } from "./wasm-bytes.js";
 
 export {
   lexical_names,
@@ -36,8 +37,12 @@ async function startModel(input?: ModelInitInput): Promise<ModelInitOutput> {
     typeof process !== "undefined" &&
     Object.prototype.hasOwnProperty.call(process.versions, "node");
   if (runningInNode) {
-    const { readFile } = await import("node:fs/promises");
-    const bytes = await readFile(wasmUrl());
+    const bytes = await readWasmBytes(wasmUrl());
+    if (bytes === undefined) {
+      throw new Error(
+        "Node auto-init requires process.getBuiltinModule; pass the wasm bytes to initModel(bytes).",
+      );
+    }
     return modelInitSync({ module: bytes });
   }
   return modelInit(wasmUrl());
