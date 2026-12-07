@@ -32,7 +32,7 @@ function wasmUrl(): URL {
 }
 
 async function startModel(input?: ModelInitInput): Promise<ModelInitOutput> {
-  if (input) return modelInit({ module: input });
+  if (input) return modelInit({ module_or_path: input });
   const runningInNode =
     typeof process !== "undefined" &&
     Object.prototype.hasOwnProperty.call(process.versions, "node");
