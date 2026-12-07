@@ -12,6 +12,7 @@ import {
   type InitOutput,
   type WasmDocument as NativeDocument,
 } from "../vendor/leptris-wasm/leptris.js";
+import { readWasmBytes } from "./wasm-bytes.js";
 
 /** Canonicalize (C14N 1.0, comments stripped): the engine's
  * canonical form — sorted attributes, long-form empties, expanded
@@ -46,8 +47,12 @@ async function startEngine(input?: InitInput): Promise<InitOutput> {
     typeof process !== "undefined" &&
     Object.prototype.hasOwnProperty.call(process.versions, "node");
   if (runningInNode) {
-    const { readFile } = await import("node:fs/promises");
-    const bytes = await readFile(wasmUrl());
+    const bytes = await readWasmBytes(wasmUrl());
+    if (bytes === undefined) {
+      throw new Error(
+        "Node auto-init requires process.getBuiltinModule; pass the wasm bytes to initEngine(bytes).",
+      );
+    }
     return initSync({ module: bytes });
   }
   return wasmInit(wasmUrl());
