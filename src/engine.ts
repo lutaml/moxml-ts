@@ -41,7 +41,7 @@ function wasmUrl(): URL {
 }
 
 async function startEngine(input?: InitInput): Promise<InitOutput> {
-  if (input) return wasmInit({ module: input });
+  if (input) return wasmInit({ module_or_path: input });
   const runningInNode =
     typeof process !== "undefined" &&
     Object.prototype.hasOwnProperty.call(process.versions, "node");
