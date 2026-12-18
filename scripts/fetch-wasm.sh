@@ -31,14 +31,14 @@ fetch_bundle() { # repo release pattern target
 
 fetch_bundle leptris/leptris-rs "$LEPTRIS_RS_RELEASE" '*.tgz' \
   "$here/vendor/leptris-wasm"
-fetch_bundle lutaml/moxml-rs "$MOXML_RS_RELEASE" 'moxml-wasm-*.tgz' \
+fetch_bundle moxml/moxml-rs "$MOXML_RS_RELEASE" 'moxml-wasm-*.tgz' \
   "$here/vendor/moxml-wasm"
 
 dataset="$here/test/data/moxml-conformance.json"
 dataset_pin="$here/test/data/.pin"
 if [ ! -f "$dataset_pin" ] || [ "$(cat "$dataset_pin")" != "$MOXML_RS_RELEASE" ]; then
   mkdir -p "$(dirname "$dataset")"
-  gh api "repos/lutaml/moxml-rs/contents/tests/data/moxml-conformance.json?ref=$MOXML_RS_RELEASE" \
+  gh api "repos/moxml/moxml-rs/contents/tests/data/moxml-conformance.json?ref=$MOXML_RS_RELEASE" \
     -H "Accept: application/vnd.github.raw" > "$dataset"
   printf '%s\n' "$MOXML_RS_RELEASE" > "$dataset_pin"
   echo "test/data/moxml-conformance.json fetched at $MOXML_RS_RELEASE"

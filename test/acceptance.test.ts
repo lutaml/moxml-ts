@@ -1,5 +1,5 @@
 // Acceptance baseline, slice 1 (moxml-ts#1): the expectations the
-// legacy Opal surface pinned (lutaml/moxml spec/moxml/opal_smoke_spec,
+// legacy Opal surface pinned (moxml/moxml-ruby spec/moxml/opal_smoke_spec,
 // reference_opal_spec), transferred verbatim wherever the engine tier's
 // current wasm face can answer them. Faces the wasm face cannot serve
 // yet (node handles, builder, entities, XSD validate) are enumerated
