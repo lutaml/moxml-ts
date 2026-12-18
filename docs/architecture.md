@@ -31,6 +31,7 @@ The consistency suite becomes multi-target: identical fixtures and expected answ
 
 - **v1: leptris only** (native via leptris-rs; wasm via leptris-wasm). One engine everywhere is what makes "deployment decision, not API decision" hold across languages.
 - DOM / xmldom / quick-xml as *alternate backends* may join later — but only behind the same cross-backend conformance gates the Ruby adapter matrix enforces today. Admitting browser DOM quirks ungoverned would restart the entire harmonization war in JS.
+- **Init (moxml-ts)**: Node/Bun read the wasm through `process.getBuiltinModule` (no `node:*` import in the module graph), browsers let the bundler resolve the wasm URL, and edge runtimes pass the compiled module to `initEngine`/`initModel`; `test/module-graph.test.ts` guards the no-builtins invariant.
 
 ## Phased plan
 
