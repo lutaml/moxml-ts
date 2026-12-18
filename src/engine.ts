@@ -59,8 +59,16 @@ async function startEngine(input?: InitInput): Promise<InitOutput> {
 }
 
 export async function initEngine(input?: InitInput): Promise<void> {
-  initPromise ??= startEngine(input);
-  await initPromise;
+  const pending = initPromise ?? (initPromise = startEngine(input));
+  try {
+    await pending;
+  } catch (err) {
+    // A failed attempt is not memoized: the caller may retry with a
+    // different input (e.g. a compiled module after an auto-init that
+    // had no wasm source in this runtime, #47).
+    if (initPromise === pending) initPromise = null;
+    throw err;
+  }
 }
 
 /** The WHATWG HTML parse on the engine tier (the wasm face shipped
