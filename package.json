@@ -1,6 +1,6 @@
 {
   "name": "@lutaml/moxml",
-  "version": "0.1.0",
+  "version": "0.1.8",
   "description": "The moxml XML processing model - TypeScript binding over moxml-rs + leptris-wasm",
   "type": "module",
   "license": "MIT",
@@ -30,6 +30,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "bash scripts/fetch-wasm.sh && tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -47,5 +48,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8"
   }
 }

@@ -3,11 +3,37 @@
 // scripts/fetch-wasm.sh (.pin records the leptris-rs release); Node
 // reads the file, browsers let the bundler resolve the URL.
 import {
+  c14n_canonicalize as wasmC14nCanonicalize,
   default as wasmInit,
   initSync,
+  parse_html as wasmParseHtml,
+  serialize_with_options as wasmSerializeWithOptions,
   type InitInput,
   type InitOutput,
+  type WasmDocument as NativeDocument,
 } from "../vendor/leptris-wasm/leptris.js";
+import { readWasmBytes } from "./wasm-bytes.js";
+
+/** Canonicalize (C14N 1.0, comments stripped): the engine's
+ * canonical form — sorted attributes, long-form empties, expanded
+ * references — the shape the conformance dataset's c14n family
+ * pins. */
+export async function c14nCanonicalize(xml: string): Promise<string> {
+  await engine();
+  return wasmC14nCanonicalize(xml, false);
+}
+
+/** Serialize with emitter options (indent, expand_empty): the
+ * long-form-empty posture the conformance dataset's serialization
+ * family pins. */
+export async function serializeWithOptions(
+  xml: string,
+  indent: number,
+  expandEmpty: boolean,
+): Promise<string> {
+  await engine();
+  return wasmSerializeWithOptions(xml, indent, expandEmpty);
+}
 
 let initPromise: Promise<InitOutput> | null = null;
 
@@ -16,13 +42,17 @@ function wasmUrl(): URL {
 }
 
 async function startEngine(input?: InitInput): Promise<InitOutput> {
-  if (input) return wasmInit({ module: input });
+  if (input) return wasmInit({ module_or_path: input });
   const runningInNode =
     typeof process !== "undefined" &&
     Object.prototype.hasOwnProperty.call(process.versions, "node");
   if (runningInNode) {
-    const { readFile } = await import("node:fs/promises");
-    const bytes = await readFile(wasmUrl());
+    const bytes = await readWasmBytes(wasmUrl());
+    if (bytes === undefined) {
+      throw new Error(
+        "Node auto-init requires process.getBuiltinModule; pass the wasm bytes to initEngine(bytes).",
+      );
+    }
     return initSync({ module: bytes });
   }
   return wasmInit(wasmUrl());
@@ -31,6 +61,14 @@ async function startEngine(input?: InitInput): Promise<InitOutput> {
 export async function initEngine(input?: InitInput): Promise<void> {
   initPromise ??= startEngine(input);
   await initPromise;
+}
+
+/** The WHATWG HTML parse on the engine tier (the wasm face shipped
+ * with the tier-2 faces; leptris-rs#22's ask). One engine everywhere:
+ * HTML parses through leptris too, never a second parser. */
+export async function parseHtml(html: string): Promise<NativeDocument> {
+  await initEngine();
+  return wasmParseHtml(html);
 }
 
 export async function engine(): Promise<InitOutput> {
