@@ -1,12 +1,12 @@
 {
-  "name": "@lutaml/moxml",
+  "name": "moxml",
   "version": "0.1.8",
   "description": "The moxml XML processing model - TypeScript binding over moxml-rs + leptris-wasm",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lutaml/moxml-ts"
+    "url": "https://github.com/moxml/moxml-ts"
   },
   "files": [
     "dist/",

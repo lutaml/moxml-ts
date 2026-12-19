@@ -18,7 +18,7 @@ implementation of the model, bound per language, never re-ported.
 | yes | XSD validation (`compileXsd` + `Schema.validate` — compile and validate expose together; no half-faces) |
 
 **The Opal acceptance baseline is covered.** Phase 4 (deleting the
-Opal surface from lutaml/moxml) is unblocked pending owner sign-off.
+Opal surface from moxml/moxml-ruby) is unblocked pending owner sign-off.
 
 ## Model-tier faces (moxml-wasm, pinned `v0.1.1`)
 

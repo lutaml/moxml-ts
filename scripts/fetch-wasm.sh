@@ -61,7 +61,7 @@ fetch_bundle() { # repo release asset target sha256
 fetch_bundle leptris/leptris-rs "$LEPTRIS_RS_RELEASE" \
   "leptris-wasm-${LEPTRIS_RS_RELEASE#leptris-v}.tgz" \
   "$here/vendor/leptris-wasm" "$LEPTRIS_WASM_SHA256"
-fetch_bundle lutaml/moxml-rs "$MOXML_RS_RELEASE" \
+fetch_bundle moxml/moxml-rs "$MOXML_RS_RELEASE" \
   "moxml-wasm-${MOXML_RS_RELEASE#v}.tgz" \
   "$here/vendor/moxml-wasm" "$MOXML_WASM_SHA256"
 
@@ -71,7 +71,7 @@ if [ ! -f "$dataset_pin" ] || [ "$(cat "$dataset_pin")" != "$MOXML_RS_RELEASE" ]
   mkdir -p "$(dirname "$dataset")"
   tmp_dataset="$(mktemp)"
   curl -fsSL -o "$tmp_dataset" \
-    "https://raw.githubusercontent.com/lutaml/moxml-rs/$MOXML_RS_RELEASE/tests/data/moxml-conformance.json"
+    "https://raw.githubusercontent.com/moxml/moxml-rs/$MOXML_RS_RELEASE/tests/data/moxml-conformance.json"
   verify_sha "$tmp_dataset" "$CONFORMANCE_SHA256" "moxml-conformance.json"
   mv "$tmp_dataset" "$dataset"
   printf '%s\n' "$MOXML_RS_RELEASE" > "$dataset_pin"
@@ -83,7 +83,7 @@ if [ ! -f "$rows_pin" ] || [ "$(cat "$rows_pin")" != "$MOXML_RS_RELEASE" ]; then
   mkdir -p "$(dirname "$rows")"
   tmp_rows="$(mktemp)"
   curl -fsSL -o "$tmp_rows" \
-    "https://raw.githubusercontent.com/lutaml/moxml-rs/$MOXML_RS_RELEASE/tests/data/data-plane-rows.json"
+    "https://raw.githubusercontent.com/moxml/moxml-rs/$MOXML_RS_RELEASE/tests/data/data-plane-rows.json"
   verify_sha "$tmp_rows" "$ROWS_SHA256" "data-plane-rows.json"
   mv "$tmp_rows" "$rows"
   printf '%s\n' "$MOXML_RS_RELEASE" > "$rows_pin"
