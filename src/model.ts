@@ -49,6 +49,14 @@ async function startModel(input?: ModelInitInput): Promise<ModelInitOutput> {
 }
 
 export async function initModel(input?: ModelInitInput): Promise<void> {
-  initPromise ??= startModel(input);
-  await initPromise;
+  const pending = initPromise ?? (initPromise = startModel(input));
+  try {
+    await pending;
+  } catch (err) {
+    // A failed attempt is not memoized: the caller may retry with a
+    // different input (e.g. a compiled module after an auto-init that
+    // had no wasm source in this runtime, #47).
+    if (initPromise === pending) initPromise = null;
+    throw err;
+  }
 }
