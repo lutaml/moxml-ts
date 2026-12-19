@@ -6,7 +6,10 @@
 // JS engine (u flag).
 import { describe, expect, it, beforeAll } from "vitest";
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import {
+  canonicalDigestXml,
+  canonicalizeXml,
   initModel,
   RegistryFace,
   translate_regex_js,
@@ -193,6 +196,20 @@ describe("conformance: c14n", () => {
     for (const row of dataset.cases.c14n) {
       expect(await c14nCanonicalize(row.input as string), `row ${row.id}`).toBe(
         row.canonical,
+      );
+    }
+  });
+
+  it("answers every row through the model C14N + canonical digest face", () => {
+    // The moxml-wasm model face (moxml-rs 0.1.10): the same canonical
+    // bytes, plus the lowercase SHA-256 digest of the canonical form
+    // (the Canon.digest_xml shape).
+    for (const row of dataset.cases.c14n) {
+      expect(canonicalizeXml(row.input as string), `row ${row.id}`).toBe(
+        row.canonical,
+      );
+      expect(canonicalDigestXml(row.input as string), `digest ${row.id}`).toBe(
+        createHash("sha256").update(row.canonical as string).digest("hex"),
       );
     }
   });
